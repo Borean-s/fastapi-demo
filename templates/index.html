@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Form</title>
+</head>
+
+<body>
+
+    <form id="form">
+
+        <label>Name:</label>
+        <input id="name" type="text">
+
+        <br><br>
+
+        <label>Age:</label>
+        <input id="age" type="number">
+
+        <br><br>
+
+        <label>Language:</label>
+
+        <select id="language">
+            <option value="turkish">Turkish</option>
+            <option value="english">English</option>
+            <option value="polish">Polish</option>
+            <option value="german">German</option>
+            <option value="hungarian">Hungarian</option>
+        </select>
+
+        <br><br>
+
+        <label>Random number:</label>
+        <input id="random_number" type="number">
+
+        <br><br>
+
+        <button type="submit">Send to DB</button>
+
+    </form>
+
+
+    <script>
+
+        document.getElementById("form").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const age = Number(document.getElementById("age").value);
+            const language = document.getElementById("language").value;
+            const randomNumber = Number(document.getElementById("random_number").value);
+
+
+            const response = await fetch("/save", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    name: name,
+                    age: age,
+                    language: language,
+                    random_number: randomNumber
+                })
+
+            });
+
+            
+
+            const data = await response.json();
+            
+            console.log(response.status);
+            console.log(data);
+
+            if (data.sound_number === 0) {
+                new Audio("/static/sounds/mixkit-audio.wav").play();
+            }
+
+            if (data.sound_number === 1) {
+                new Audio("/static/sounds/mixkit-cartoon.wav").play();
+            }
+
+            if (data.sound_number === 2) {
+                new Audio("/static/sounds/mixkit-intro-transition.wav").play();
+            }
+
+
+            document.getElementById("form").reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
