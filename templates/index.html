@@ -77,18 +77,7 @@
             console.log(response.status);
             console.log(data);
 
-            if (data.sound_number === 0) {
-                new Audio("/static/sounds/mixkit-audio.wav").play();
-            }
-
-            if (data.sound_number === 1) {
-                new Audio("/static/sounds/mixkit-cartoon.wav").play();
-            }
-
-            if (data.sound_number === 2) {
-                new Audio("/static/sounds/mixkit-intro-transition.wav").play();
-            }
-
+            new Audio("/static/sounds/" + data.audio_file).play();
 
             document.getElementById("form").reset();
 

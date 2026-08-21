@@ -9,8 +9,6 @@ import os
 
 app = FastAPI()
 
-DATABASE_URL = os.getenv("DATABASE_PASSWORD")
-
 load_dotenv()
 
 password = os.getenv("DATABASE_PASSWORD")
